@@ -1,0 +1,15 @@
+CP-7 AC3 genuine pending-ref evidence
+Date: 2026-07-18
+
+Before direct push attempt
+local main: 1c2a10feb3cee85aa1165417b381b3d3168144b6
+origin/main: 789113cee941370c82ae6744c6ebf022a8d12c02
+origin/main..main commit count: 1
+
+Direct push attempt
+Command: git push origin main
+Exit: 1
+Output:
+kit guard: 13: pushing directly to main/master bypasses review - open a PR (human-gated).
+  override (deliberate): git push --no-verify
+error: failed to push some refs to 'https://github.com/SeaBrad72/codex-pulse-2.git'

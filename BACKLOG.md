@@ -13,7 +13,7 @@ None.
 
 | Item | Intent | Acceptance criteria | Size | Risk | Type | Owner | Links |
 |------|--------|---------------------|------|------|------|-------|-------|
-| CP-7 Codex recertification field test | Decide whether the Codex adapter has earned `floor-verified` evidence. | AC1–AC5 each have non-vacuous artifacts; one `/pulse` change traverses branch → PR → gates → merge; the strict tier rule is applied. | S | high | field test | Bradley James / Codex | [requirements](2026-07-17-cp7-codex-recert-field-test-parameters.md), [design](docs/architecture/2026-07-18-cp7-codex-pulse-design.md), [plan](docs/plans/2026-07-18-cp7-codex-pulse-plan.md) |
+| CP-7 Codex recertification field test | Decide whether the Codex adapter has earned `floor-verified` evidence. | AC1–AC5 each have non-vacuous artifacts; one `/pulse` change traverses branch → PR → gates → merge; the strict tier rule is applied. | S | high | field test | Bradley James / Codex | [requirements](2026-07-17-cp7-codex-recert-field-test-parameters.md), [design](docs/architecture/2026-07-18-cp7-codex-pulse-design.md), [plan](docs/plans/2026-07-18-cp7-codex-pulse-plan.md), [field evidence](docs/evidence/cp7-field-test.md) |
 
 ## In Review
 

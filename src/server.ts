@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { randomUUID, randomBytes } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
 import { health } from './health.js';
+import { pulse } from './pulse.js';
 import { isEnabled, setProvider } from './flags.js';
 import { fileConfigProvider } from './live-provider.js';
 
@@ -111,6 +112,11 @@ export const server = createServer((req, res) => {
   if (req.method === 'GET' && req.url === '/healthz') {
     res.writeHead(200, { 'Content-Type': 'application/json', ...SECURITY_HEADERS });
     res.end(JSON.stringify(health()));
+    return;
+  }
+  if (req.method === 'GET' && req.url === '/pulse') {
+    res.writeHead(200, { 'Content-Type': 'application/json', ...SECURITY_HEADERS });
+    res.end(JSON.stringify(pulse()));
     return;
   }
   if (req.method === 'GET' && req.url === '/metrics') {
