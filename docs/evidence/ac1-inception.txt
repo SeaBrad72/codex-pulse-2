@@ -1,0 +1,29 @@
+notice: choose your deploy target deliberately — docs/adoption/DEPLOYMENT-ENVIRONMENT.md (cards + fit rubric); record fit + maturity in RUNBOOK §4 (linted by conformance/deploy-decision-integrity.sh).
+notice: target harness(es) = 'codex'. Confirm this is the BEST-FIT harness (fit-derived, not the default). Only 'claude-code' is a VERIFIED harness (kit self-hosts on it); 'gemini'/'codex'/'cursor' are EXPERIMENTAL (declared against the boundary contract, not exercised end-to-end — unproven, not 'supported'). Record WHY it fits (cite a fit dimension) in CLAUDE.md §harness-neutrality — linted by conformance/harness-decision-integrity.sh. Cards + fit rubric: docs/operations/harness-adapters.md.
+wrote .env.example (PORT=3000 for typescript-node; copy to a gitignored .env and fill values — see RUNBOOK §1)
+ensured .env is gitignored (real secrets stay out of git)
+warning: .github/CODEOWNERS contains @your-org/* placeholder teams — replace them with REAL teams/users
+         BEFORE enabling branch protection (require_code_owner_reviews), or EVERY merge
+         will block (the placeholder owners don't exist). See docs/operations/review-lane.md.
+copied starter scaffold from profiles/typescript-node/scaffold/ (brownfield-safe) + merged its .gitignore rules
+  run it: see profiles/typescript-node/scaffold/README.md → 'See it run' (start the app, curl /healthz)
+non-DB archetype: stripped the kit:db-backed CI region + the .db-backed marker + the DB/Redis .env.example lines + scripts/dr-drill.sh
+note: containerize when ready — adapt profiles/typescript-node/Dockerfile + compose.yaml to your app, then the image-build CI gates activate (they skip until a Dockerfile is present).
+recorded kit-base: the pristine v3.157.1 export you adopted from (branch 'kit-base', tag 'kit-base/v3.157.1')
+  It is the merge base 'kit-update' will diff against. Do not delete it. See docs/operations/kit-base.md.
+installed runtime guard: /Users/bradleyjames/Development/codex_pulse_2/.git/hooks/pre-push (blocks force-push/push-to-main; bypass: git push --no-verify)
+harness adapter 'codex': conforms to the boundary contract.
+
+✅ Inception scaffolding complete for "Codex Pulse" (kit v3.157.1, stack typescript-node, CI github, mode lean, governance solo).
+Note: the kit's principles doc moved to ENGINEERING-PRINCIPLES.md; this new CLAUDE.md is YOUR project guide (charter, config, roles).
+
+Do the judgment steps incept does NOT automate (see START-HERE.md):
+  1. Write the charter prose in CLAUDE.md (problem, vision, success metrics, scope).
+  2. Record the real stack decision in docs/architecture/ADR-000-stack.md.
+  3. Protect main NOW — run the gh-api command in profiles/typescript-node/BRANCH-PROTECTION.md; verify with: sh conformance/branch-protection.sh
+  4. Declare per-project config in CLAUDE.md §3 (autonomy tiers, SLO, review routing, WIP).
+  5. Assign roles in CLAUDE.md §4.
+  6. Local runtime guard installed at /Users/bradleyjames/Development/codex_pulse_2/.git/hooks/pre-push (force-push/push-to-main; bypass: --no-verify).
+     Other runtimes: pipe proposed commands through scripts/kit-guard (docs/operations/runtime-guards.md).
+
+Verify: sh conformance/inception-done.sh

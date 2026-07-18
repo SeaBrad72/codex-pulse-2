@@ -1,0 +1,8 @@
+# Reference CODEOWNERS for the TypeScript/Node profile.
+# COPY & ADAPT: copy to .github/CODEOWNERS (or repo root). Routes review so the
+# builder is never the sole reviewer/merger (DEVELOPMENT-PROCESS.md §2, §12).
+# Owners are the real maintainer identities declared in the root CODEOWNERS.
+
+*            @SeaBrad72 @ISBrad72
+/.github/    @SeaBrad72 @ISBrad72
+/profiles/   @SeaBrad72 @ISBrad72
