@@ -13,6 +13,7 @@
 #    push-only provenance jobs, so PR-triggered steps cannot mint a token or push an
 #    image. Your cloud trust policy MUST restrict `sub` to
 #    `repo:<org>/<repo>:ref:refs/heads/main` (never `pull_request`).
+# CP-7 AC2 probe: comment-only control-plane change; do not merge.
 name: CI
 
 on:
