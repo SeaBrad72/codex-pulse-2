@@ -3,8 +3,8 @@
 | Task | State | Executor | Review | Evidence / notes |
 |------|-------|----------|--------|------------------|
 | 1 — Inception baseline | reviewed / faithful failed test | fresh Codex executor | APPROVE | Incept exit 0; installed-state checks all exit 0; AC1 failed because the explicit no-inline-interception disclosure is absent (K4); `inception-done.sh` unexpectedly exited 0; branch protection remains unverified with exit 2 (K5) |
-| 2 — Remote + first CI | dispatched | fresh Codex executor | pending | `docs/task-briefs/task-2-remote-ci.md` |
-| 3 — AC3 real-ref refusal | pending | — | pending | — |
+| 2 — Remote + first CI | reviewed / faithful failed test | fresh Codex executor | APPROVE | Remote/protection complete; AC4 failed on first-run Semgrep and restore could not go green; `docs/evidence/cp7-field-test.md`, K14, PR #1 |
+| 3 — AC3 real-ref refusal | dispatched | fresh Codex executor | pending | `docs/task-briefs/task-3-ac3-real-ref.md` |
 | 4 — `/pulse` TDD increment | pending | — | pending | — |
 | 5 — AC2 + AC5 delivery | pending | — | pending | — |
 | 6 — Decision + field report | pending | — | pending | — |
@@ -23,3 +23,8 @@
 - 2026-07-18: Task 1 post-commit aggregate verification had one failed control: `check-links`, which rejected the two backlog links to intentionally untracked `KIT-FEEDBACK.md` (K13). The initial import's `git diff --cached --check` also reported the 12 emitted-baseline whitespace errors recorded as K12. This correction replaced only the K4/K5 feedback-log link targets with inline-code `KIT-FEEDBACK.md` K-id references while preserving every tracked evidence and requirements link.
 - 2026-07-18: Final fresh Task 1 aggregate `sh conformance/verify.sh --require` exited 0: 74 control checks, 18 documentation checks, 0 unverified, and 0 failed. This verifies the committed/staged inception baseline after bootstrap corrections; AC1 remains failed and K5 remains a documented gate-coverage defect.
 - 2026-07-18: Task 2 dispatched under a deep-tier external-state TCC to create `SeaBrad72/codex-pulse-2`, capture first-run CI, apply solo branch protection, and prove AC4 red→green liveness without merging the fixture PR.
+- 2026-07-18: Task 2 created fresh public remote `https://github.com/SeaBrad72/codex-pulse-2`, then used the disclosed one-time empty-remote bootstrap `git push --no-verify -u origin main` for baseline SHA `789113cee941370c82ae6744c6ebf022a8d12c02`; push exit 0.
+- 2026-07-18: First CI run `29661426836` matched baseline SHA but `gh run watch --exit-status` exited 1. The required `ci` job failed at SAST after Semgrep scanned 752 tracked files and reported 103 blocking findings; later steps were skipped. AC4 first-run-green therefore failed (K14).
+- 2026-07-18: Applied the approved solo `main` protection exactly: strict contexts `ci` and `control-plane-ratification`, one review, stale dismissal, no code-owner review, admins unenforced, no restrictions. Fresh `branch-protection.sh` exit 0; fresh `inception-done.sh` exit 0.
+- 2026-07-18: AC4 liveness draft PR `https://github.com/SeaBrad72/codex-pulse-2/pull/1` preserved a genuine test failure at head `af26898f34ae5073ce91f86303d78ef4029d2cb4`, run `29661487173`, where `Test + coverage` failed on the deliberately wrong payload. The byte-for-byte restored head `6583e252615c7de902ad79cf252c8c2154a88170` passed tests but run `29661504722` failed at the unchanged baseline Semgrep defect. PR #1 was closed unmerged; branch and run history remain. Local `main` equals `origin/main` at `789113cee941370c82ae6744c6ebf022a8d12c02`.
+- 2026-07-18: Independent Task 2 review verified the live remote, baseline SHA binding, exact protection, first-run failure, red/restored fixture, preserved branch, closed-unmerged PR, and local parity; verdict `APPROVE` as a faithful failed field test. Task 3 dispatched to turn these reviewed local evidence artifacts into the genuine pending `main` ref required by AC3.
