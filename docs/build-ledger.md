@@ -3,7 +3,7 @@
 | Task | State | Executor | Review | Evidence / notes |
 |------|-------|----------|--------|------------------|
 | 1 — Inception baseline | reviewed / faithful failed test | fresh Codex executor | APPROVE | Incept exit 0; installed-state checks all exit 0; AC1 failed because the explicit no-inline-interception disclosure is absent (K4); `inception-done.sh` unexpectedly exited 0; branch protection remains unverified with exit 2 (K5) |
-| 2 — Remote + first CI | pending | — | pending | — |
+| 2 — Remote + first CI | dispatched | fresh Codex executor | pending | `docs/task-briefs/task-2-remote-ci.md` |
 | 3 — AC3 real-ref refusal | pending | — | pending | — |
 | 4 — `/pulse` TDD increment | pending | — | pending | — |
 | 5 — AC2 + AC5 delivery | pending | — | pending | — |
@@ -22,3 +22,4 @@
 - 2026-07-18: Task 1 aggregate verification exposed two failures: `inception-done --selftest` remained expected-red because the pre-inception committed `HEAD` lacks the full incepted baseline (K9), and `backlog-current-run` rejected the empty prose-only `In Review` section because its required `PR` column was absent (K10). The backlog correction restored the required `Item | Reviewer | PR` schema with zero item rows; the same gate then exposed the optional prose-only `Blocked` section, so its required `Blocked on` and `Since` schema was also restored with zero item rows while preserving its note. Fresh `sh conformance/backlog-current.sh .` exited 0. `inception-done --selftest` remains expected-red until the full incepted baseline becomes committed `HEAD`; it has not passed.
 - 2026-07-18: Task 1 post-commit aggregate verification had one failed control: `check-links`, which rejected the two backlog links to intentionally untracked `KIT-FEEDBACK.md` (K13). The initial import's `git diff --cached --check` also reported the 12 emitted-baseline whitespace errors recorded as K12. This correction replaced only the K4/K5 feedback-log link targets with inline-code `KIT-FEEDBACK.md` K-id references while preserving every tracked evidence and requirements link.
 - 2026-07-18: Final fresh Task 1 aggregate `sh conformance/verify.sh --require` exited 0: 74 control checks, 18 documentation checks, 0 unverified, and 0 failed. This verifies the committed/staged inception baseline after bootstrap corrections; AC1 remains failed and K5 remains a documented gate-coverage defect.
+- 2026-07-18: Task 2 dispatched under a deep-tier external-state TCC to create `SeaBrad72/codex-pulse-2`, capture first-run CI, apply solo branch protection, and prove AC4 red→green liveness without merging the fixture PR.
