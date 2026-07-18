@@ -3,6 +3,6 @@ import { health } from '../src/health.js';
 
 describe('health', () => {
   it('reports ok', () => {
-    expect(health()).toEqual({ status: 'wrong' });
+    expect(health()).toEqual({ status: 'ok' });
   });
 });
