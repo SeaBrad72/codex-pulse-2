@@ -90,7 +90,7 @@ At least AC1 and AC4 have failed. Under CP-7's strict decision rule, the Codex a
 must remain `experimental`; later tasks may still collect AC2 and AC5 evidence,
 but cannot erase these cold-run failures.
 
-## Task 4 — local `/pulse` increment: BUILT / AWAITING REVIEW
+## Task 4 — local `/pulse` increment: REVIEWED / PASS
 
 Task 4 began from reviewed evidence head
 `dde3a3d4d611e631fecb5d6ba14662fa64a669d8`, whose merge base with
@@ -108,3 +108,8 @@ The built server reached `/healthz`, `npm run smoke` exited `0`, and a direct
 `GET /pulse` exited `0` with HTTP `200` and exact body
 `{"status":"ok","service":"codex-pulse"}`. This is local build evidence only;
 AC5 still requires PR gates and merge in Task 5.
+
+Independent correctness and security reviews both returned `APPROVE` with no
+findings. The reviewer freshly reproduced lint, type-check, 28-test coverage,
+build, conformance, live smoke, the exact `/pulse` response, and its required
+security headers.

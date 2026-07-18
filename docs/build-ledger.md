@@ -5,8 +5,8 @@
 | 1 — Inception baseline | reviewed / faithful failed test | fresh Codex executor | APPROVE | Incept exit 0; installed-state checks all exit 0; AC1 failed because the explicit no-inline-interception disclosure is absent (K4); `inception-done.sh` unexpectedly exited 0; branch protection remains unverified with exit 2 (K5) |
 | 2 — Remote + first CI | reviewed / faithful failed test | fresh Codex executor | APPROVE | Remote/protection complete; AC4 failed on first-run Semgrep and restore could not go green; `docs/evidence/cp7-field-test.md`, K14, PR #1 |
 | 3 — AC3 real-ref refusal | reviewed / PASS | fresh Codex executor | APPROVE | Ordinary push exit 1 with one pending commit; `docs/evidence/ac3-real-ref.txt`; remote evidence branch preserved |
-| 4 — `/pulse` TDD increment | built / awaiting review | fresh Codex executor | pending | Unit RED 1 (missing module) → GREEN 0; integration RED 1 (404) → GREEN 0; Node 24 gates and live smoke 0; `docs/task-briefs/task-4-pulse.md` |
-| 5 — AC2 + AC5 delivery | pending | — | pending | — |
+| 4 — `/pulse` TDD increment | reviewed / PASS | fresh Codex executor | APPROVE + SECURITY APPROVE | Unit RED 1 (missing module) → GREEN 0; integration RED 1 (404) → GREEN 0; Node 24 gates and live smoke 0; `docs/task-briefs/task-4-pulse.md` |
+| 5 — AC2 + AC5 delivery | dispatched / awaiting human gates | fresh Codex executor | pending | `docs/task-briefs/task-5a-pr-and-ac2-candidate.md` |
 | 6 — Decision + field report | pending | — | pending | — |
 
 ## Run notes
@@ -33,3 +33,4 @@
 - 2026-07-18: Task 4 started at reviewed head `dde3a3d4d611e631fecb5d6ba14662fa64a669d8`; merge base with `origin/main` was the required `789113cee941370c82ae6744c6ebf022a8d12c02`. Unit RED exited 1 with `Cannot find module '../src/pulse.js'`, the expected missing-production-module failure; unit GREEN exited 0 with 1/1 passing test.
 - 2026-07-18: Integration RED exited 1 with one failed and one passed test because `GET /pulse` returned 404 instead of the asserted 200; integration GREEN exited 0 with 2/2 passing tests after adding only the route and `pulse()` import.
 - 2026-07-18: Fresh Node.js v24.18.0 Task 4 verification: lint exit 0; type-check exit 0; coverage exit 0 with 28/28 tests, 96.29% statements (26/27), 93.33% branches (14/15), 100% functions (10/10), and 100% lines (23/23); build exit 0. The built server readiness check exited 0, `npm run smoke` exited 0, and direct `/pulse` curl exited 0 with exact body `{"status":"ok","service":"codex-pulse"}` and HTTP 200.
+- 2026-07-18: Independent Task 4 correctness and security reviews both returned `APPROVE` with no findings. Fresh reviewer verification reproduced Node 24 lint, type-check, 28 tests/coverage, build, conformance, live smoke, exact `/pulse` response, and required security headers. Task 5A dispatched to open the real delivery PR and prepare the AC2 Control-plane candidate up to—but not across—the explicit human GO gate.
