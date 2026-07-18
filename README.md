@@ -1,4 +1,26 @@
-# Sparkwright
+# Codex Pulse
+
+Codex Pulse is a stateless Node.js service used to validate Sparkwright's Codex
+adopter path. It requires Node.js 24 LTS.
+
+```sh
+npm ci
+npm run build
+npm start
+curl -i http://127.0.0.1:3000/pulse
+```
+
+`GET /pulse` returns HTTP 200 with `application/json`, the service's standard
+security headers, and this stable payload:
+
+```json
+{"status":"ok","service":"codex-pulse"}
+```
+
+Run `npm test` for the test suite or `npm run smoke` against an already-running
+server. The adopted kit documentation follows.
+
+## Adopted kit
 
 *The agentic SDLC kit — guardrails that let anyone build production-grade software with AI agents, from an idea to operating software.*
 

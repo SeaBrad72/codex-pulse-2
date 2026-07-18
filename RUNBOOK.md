@@ -8,14 +8,14 @@
 - Prerequisites: Node.js 24 LTS, npm, Git, jq, and POSIX shell.
 - Install reproducibly: `npm ci`.
 - Configuration: copy `.env.example` to the gitignored `.env`; `PORT` defaults to `3000`. Replace `APP_SECRET` locally and never commit it, although the current stateless endpoint does not consume it.
-- Run: `npm run dev`; check the baseline with `curl -fsS http://127.0.0.1:3000/healthz`.
+- Run: `npm run dev`; check liveness with `curl -fsS http://127.0.0.1:3000/healthz` and the service contract with `curl -fsS http://127.0.0.1:3000/pulse`.
 
 ## 2. Test and build
 
 - Test: `npm test`; coverage: `npm run test:coverage` (80% minimum).
 - Lint/type-check: `npm run lint && npm run type-check`.
 - Build: `npm run build`.
-- Smoke: `npm run smoke`.
+- Smoke: with the service already running, `BASE_URL=http://127.0.0.1:3000 npm run smoke`; then verify the pulse contract with `curl -i http://127.0.0.1:3000/pulse`.
 - Test data: synthetic constants only; raw production data is prohibited.
 - Data handling: Public, stateless, and no retention or deletion path because no data is stored.
 
@@ -65,7 +65,7 @@ No application topology maturity is claimed. GitHub Actions is the kit's emitted
 
 ## 8. Monitoring and evidence
 
-- Runtime check: `/healthz` locally; `/pulse` after Task 4.
+- Runtime checks: `/healthz` reports liveness; `/pulse` returns HTTP 200 and the exact JSON payload `{"status":"ok","service":"codex-pulse"}`. Both are local-only because this vehicle has no deployment target.
 - Error tracking/alerts/SLO telemetry: N/A — there is no deployed service.
 - Resilience/load/fault injection: N/A — no production deployment is claimed.
 - Agent-ops: commits, PR authorship, Actions logs, `docs/build-ledger.md`, `docs/evidence/`, and the live `KIT-FEEDBACK.md` provide the immutable/auditable trace available to this vehicle.

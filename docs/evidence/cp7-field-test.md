@@ -89,3 +89,22 @@ command evidence is retained in `docs/evidence/ac3-real-ref.txt`.
 At least AC1 and AC4 have failed. Under CP-7's strict decision rule, the Codex adapter
 must remain `experimental`; later tasks may still collect AC2 and AC5 evidence,
 but cannot erase these cold-run failures.
+
+## Task 4 — local `/pulse` increment: BUILT / AWAITING REVIEW
+
+Task 4 began from reviewed evidence head
+`dde3a3d4d611e631fecb5d6ba14662fa64a669d8`, whose merge base with
+`origin/main` was `789113cee941370c82ae6744c6ebf022a8d12c02`.
+The unit RED exited `1` because `src/pulse.ts` did not exist; after the minimal
+typed immutable implementation, the unit GREEN exited `0` with one passing test.
+The integration RED exited `1` because `GET /pulse` returned `404` instead of
+`200`; after the route was added, the integration GREEN exited `0` with two
+passing integration tests.
+
+Fresh Node.js `v24.18.0` verification produced exit `0` for lint, type-check,
+coverage, and build. Coverage was 96.29% statements (26/27), 93.33% branches
+(14/15), 100% functions (10/10), and 100% lines (23/23), with 28 passing tests.
+The built server reached `/healthz`, `npm run smoke` exited `0`, and a direct
+`GET /pulse` exited `0` with HTTP `200` and exact body
+`{"status":"ok","service":"codex-pulse"}`. This is local build evidence only;
+AC5 still requires PR gates and merge in Task 5.
