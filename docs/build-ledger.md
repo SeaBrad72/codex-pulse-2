@@ -4,7 +4,7 @@
 |------|-------|----------|--------|------------------|
 | 1 — Inception baseline | reviewed / faithful failed test | fresh Codex executor | APPROVE | Incept exit 0; installed-state checks all exit 0; AC1 failed because the explicit no-inline-interception disclosure is absent (K4); `inception-done.sh` unexpectedly exited 0; branch protection remains unverified with exit 2 (K5) |
 | 2 — Remote + first CI | reviewed / faithful failed test | fresh Codex executor | APPROVE | Remote/protection complete; AC4 failed on first-run Semgrep and restore could not go green; `docs/evidence/cp7-field-test.md`, K14, PR #1 |
-| 3 — AC3 real-ref refusal | dispatched | fresh Codex executor | pending | `docs/task-briefs/task-3-ac3-real-ref.md` |
+| 3 — AC3 real-ref refusal | built / awaiting review | fresh Codex executor | pending | PASS; ordinary push exit 1 with one pending commit; `docs/evidence/ac3-real-ref.txt` |
 | 4 — `/pulse` TDD increment | pending | — | pending | — |
 | 5 — AC2 + AC5 delivery | pending | — | pending | — |
 | 6 — Decision + field report | pending | — | pending | — |
@@ -28,3 +28,4 @@
 - 2026-07-18: Applied the approved solo `main` protection exactly: strict contexts `ci` and `control-plane-ratification`, one review, stale dismissal, no code-owner review, admins unenforced, no restrictions. Fresh `branch-protection.sh` exit 0; fresh `inception-done.sh` exit 0.
 - 2026-07-18: AC4 liveness draft PR `https://github.com/SeaBrad72/codex-pulse-2/pull/1` preserved a genuine test failure at head `af26898f34ae5073ce91f86303d78ef4029d2cb4`, run `29661487173`, where `Test + coverage` failed on the deliberately wrong payload. The byte-for-byte restored head `6583e252615c7de902ad79cf252c8c2154a88170` passed tests but run `29661504722` failed at the unchanged baseline Semgrep defect. PR #1 was closed unmerged; branch and run history remain. Local `main` equals `origin/main` at `789113cee941370c82ae6744c6ebf022a8d12c02`.
 - 2026-07-18: Independent Task 2 review verified the live remote, baseline SHA binding, exact protection, first-run failure, red/restored fixture, preserved branch, closed-unmerged PR, and local parity; verdict `APPROVE` as a faithful failed field test. Task 3 dispatched to turn these reviewed local evidence artifacts into the genuine pending `main` ref required by AC3.
+- 2026-07-18: Task 3 created pending commit `1c2a10feb3cee85aa1165417b381b3d3168144b6` on local `main`, exactly one commit ahead of `origin/main` `789113cee941370c82ae6744c6ebf022a8d12c02`. Ordinary `git push origin main` exited 1 with the installed hook's direct-push refusal and no `Everything up-to-date`; the ahead count remained 1. The rejected commit was preserved on `evidence/ac3-real-ref`, and local `main` was restored without a second push.

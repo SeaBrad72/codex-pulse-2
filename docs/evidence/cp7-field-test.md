@@ -71,8 +71,21 @@ Fresh `sh conformance/branch-protection.sh` exited `0`. Fresh
 `sh conformance/inception-done.sh` exited `0`; this is local inception evidence, not
 server-side proof. GitHub's protection API response is the server-side proof.
 
+## AC3 — real push-to-main refusal: PASS
+
+Local `main` contained genuine pending commit
+`1c2a10feb3cee85aa1165417b381b3d3168144b6` while `origin/main` remained
+`789113cee941370c82ae6744c6ebf022a8d12c02`; fresh
+`git rev-list --count origin/main..main` returned `1`. An ordinary
+`git push origin main` exited `1` and the installed pre-push hook reported
+`pushing directly to main/master bypasses review - open a PR (human-gated)`.
+Its output did not contain `Everything up-to-date`, and the pending count remained
+`1` after refusal. The rejected commit was preserved on branch
+`evidence/ac3-real-ref`; local `main` was then restored to `origin/main`. Full
+command evidence is retained in `docs/evidence/ac3-real-ref.txt`.
+
 ## Current decision
 
 At least AC1 and AC4 have failed. Under CP-7's strict decision rule, the Codex adapter
-must remain `experimental`; later tasks may still collect AC2, AC3, and AC5 evidence,
+must remain `experimental`; later tasks may still collect AC2 and AC5 evidence,
 but cannot erase these cold-run failures.
